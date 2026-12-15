@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-124011-9C3E-FactorialDivisorSumCountHasPolylogarithmicBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "46893607d5bb4ac04a8c172e16c7af448a699bbab97123e1ce72ce8d3c9e3c4c",
+      "source": {
+        "revision": "1f5b01309ca30f989422b0f963b8472ceb803a07",
+        "path": "README.md",
+        "sha256": "33d535ad3e6271710b09e77727cc44f49d8281e1344243f5f8d8594ab2e6177d",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 172, item 13, the proposed logarithmic power bound with a multiplier",
+        "prior_credit": "Erdős records the elementary factorial bound. A later external verification covers the weaker arbitrary positive power bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist real constants $c>0$ and $c_2>0$ and an integer $N\\ge2$ such that $h(n!)<c(\\log n)^{c_2}$ for every integer $n\\ge N$?",
+          "title": "A polylogarithmic bound for the divisor-sum length of factorials",
+          "value": "Asks for a single fixed logarithmic power and multiplier controlling the factorial representation length."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c>0$、$c_2>0$ 和整数 $N\\ge2$，使每个整数 $n\\ge N$ 都满足 $h(n!)<c(\\log n)^{c_2}$？",
+          "title": "阶乘的互异因子和项数的对数幂上界",
+          "value": "核验一个固定对数幂及其常数系数能否控制阶乘的表示项数。"
+        }
+      }
+    }
+  }
 }
