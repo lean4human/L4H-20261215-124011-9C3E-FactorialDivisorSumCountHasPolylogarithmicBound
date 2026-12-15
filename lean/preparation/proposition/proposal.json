@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, call it practical if every integer $t$ with $1 \\le t < m$ is a sum of distinct positive divisors of $m$.",
+      "id": "practical-representation",
+      "lean_fragment": "def erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For practical $m$, let $h(m)$ be the least nonnegative integer $k$ such that every such $t$ has a representation with at most $k$ summands. The summands may depend on $t$.",
+      "id": "least-uniform-length",
+      "lean_fragment": "def erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t\n\nnoncomputable def erdos18H (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos18Covers n k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Logarithms are natural.",
+      "id": "natural-logarithm",
+      "lean_fragment": "Real.log (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist real constants $c>0$ and $c_2>0$ and an integer $N\\ge2$ such that $h(n!)<c(\\log n)^{c_2}$ for every integer $n\\ge N$?",
+      "id": "eventual-factorial-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c c₂ : ℝ, 0 < c ∧ 0 < c₂ ∧\n    ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      (erdos18H n.factorial : ℝ) < c * (Real.log (n : ℝ)) ^ c₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d0fe64028488e90c4e0780e63a28c5089258d53",
+  "reading": {
+    "en": {
+      "contribution": "This formalization expresses the shortest uniform representation length using finite sets of distinct divisors. It asks whether one fixed exponent and one fixed multiplier bound that length for every sufficiently large factorial index.",
+      "credit": "Paul Erdős posed this question in item thirteen of his 1995 paper. He gave a linear bound for the number of summands and credited Michael Vose with a square root bound. Conjectures.io credits JenW1N with a verified eventual bound by every positive power of the factorial index.",
+      "motivation": "Every factorial is practical. The question asks how slowly the worst number of distinct divisors needed to represent a smaller positive integer grows with the factorial index.",
+      "statement": "Do there exist real constants $c>0$ and $c_2>0$ and an integer $N\\ge2$ such that $h(n!)<c(\\log n)^{c_2}$ for every integer $n\\ge N$?",
+      "title": "A polylogarithmic bound for the divisor-sum length of factorials"
+    },
+    "zh": {
+      "contribution": "形式化用互异正因子的有限集合刻画最小统一项数，并询问一组固定指数和乘子能否为所有充分大的阶乘指标给出这种项数的上界。",
+      "credit": "Paul Erdős 在 1995 年论文第十三问提出这个猜想，给出项数的线性上界，并把平方根上界归功于 Michael Vose。Conjectures.io 把每个正幂都给出最终上界的验证结果归功于 JenW1N。",
+      "motivation": "每个阶乘都是实用数。这里关注用互异正因子表示较小正整数时，最难表示的整数所需项数随阶乘指标增长得有多快。",
+      "statement": "是否存在实常数 $c>0$、$c_2>0$ 和整数 $N\\ge2$，使每个整数 $n\\ge N$ 都满足 $h(n!)<c(\\log n)^{c_2}$？",
+      "title": "阶乘的互异因子和项数的对数幂上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-124011-9C3E-FactorialDivisorSumCountHasPolylogarithmicBound",
+  "review_scope": {
+    "boundary_cases": "N ≥ 2 使 log n 为正。表示范围包含 t = 1，排除 t = 0 和 t = m。结论保持严格小于。",
+    "correspondence": {
+      "conclusion": "所有 n ≥ N 都满足 h(n!) < c(log n)^{c₂}。",
+      "correspondence": "两种语言的题面与 Lean 给出相同的定义域、存在量词顺序、乘法、实数幂与严格比较。任取更大的阈值仍保留上界。",
+      "definitions": "先定义正整数 t 由 m 的互异正因子和表示，再定义覆盖 1 ≤ t < m 的最小统一项数 h(m)。",
+      "hypotheses": "存在正实数 c、c₂ 和自然数阈值 N ≥ 2。对 n ≥ N，阶乘的实用性保证 h(n!) 的项数含义。",
+      "reviewer": "site-review-EQQFNj5puukx4h04JEHxY-uQCM6MjMzu4VvocCeetrE",
+      "scope": "B 对每个 ε > 0 允许选取新的阈值，使 h(n!) 最终小于 n^ε。C 的一个固定对数幂上界会推出 B。增长例子 ⌈exp(√(log n))⌉ 满足 B 型上界，却超过任意固定的常数乘对数幂，说明 B 型上界本身不足以推出 C 型上界。",
+      "source_statement": "Paul Erdős，Resenhas 2(2)，1995，印刷页 172，第 13 问。“Perhaps h(n!) < c(log n)^{c₂}.”"
+    },
+    "dependencies": "冻结 Target.lean 的唯一导入为 Mathlib。目标使用自然数因子集、有限集求和与基数、sInf、阶乘、Real.log、实数幂及自然数到实数的转换。",
+    "domains": "m、t、项数和阶乘指标取自然数，m 为正且 0 < t < m。乘子、幂指数和不等式取实数。",
+    "nonvacuity": "每个 N 都有无限多个 n ≥ N。每个 n! 都实用，并可用 n−1 作统一项数上限，因此 sInf 在使用处是非空集合的最小元。",
+    "preparer": "site-publication-2d0fe64028488e90c4e0780e63a28c5089258d53",
+    "reviewer": "site-review-EQQFNj5puukx4h04JEHxY-uQCM6MjMzu4VvocCeetrE",
+    "source_sha256": "a9ed86e2d14996cdf127abdce7dd7c2d82ca9c378b517d1c5c71a300015a3a48",
+    "target_digest": "46893607d5bb4ac04a8c172e16c7af448a699bbab97123e1ce72ce8d3c9e3c4c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 172, item 13, the proposed logarithmic power bound with a multiplier",
+    "path": "README.md",
+    "prior_credit": "Erdős records the elementary factorial bound. A later external verification covers the weaker arbitrary positive power bound.",
+    "revision": "2d0fe64028488e90c4e0780e63a28c5089258d53",
+    "sha256": "a9ed86e2d14996cdf127abdce7dd7c2d82ca9c378b517d1c5c71a300015a3a48"
+  },
+  "source_digest": "a9ed86e2d14996cdf127abdce7dd7c2d82ca9c378b517d1c5c71a300015a3a48",
+  "sources": {
+    "README.md": {
+      "sha256": "a9ed86e2d14996cdf127abdce7dd7c2d82ca9c378b517d1c5c71a300015a3a48"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t\n\nnoncomputable def erdos18H (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos18Covers n k}\n\ndef wishpool_target_prop : Prop :=\n  ∃ c c₂ : ℝ, 0 < c ∧ 0 < c₂ ∧\n    ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      (erdos18H n.factorial : ℝ) < c * (Real.log (n : ℝ)) ^ c₂\n",
+    "state": "preparing",
+    "target_digest": "46893607d5bb4ac04a8c172e16c7af448a699bbab97123e1ce72ce8d3c9e3c4c"
+  },
+  "target_id": "proposition"
+}
