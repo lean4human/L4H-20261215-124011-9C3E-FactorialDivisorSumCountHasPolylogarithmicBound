@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0 与 m 均不在文字及 Lean 的目标范围内。对 m ≥ 2，t = 1 可用单元素集合 {1} 表示。",
+      "clause": "practical-representation",
+      "conclusion": "D.sum id = t 表示精确求和，D.card ≤ k 表示至多 k 项。",
+      "definitions": "Finset ℕ 保证元素互异。Lean 中的参数 n 对应文字里的 m。D ⊆ n.divisors 将加数限制为它的正因子。",
+      "dependencies": "Nat.divisors、Finset.card 和 Finset.sum。",
+      "hypotheses": "定义按文字用于正整数 m，目标中代入 n.factorial。",
+      "nonvacuity": "m = n! 且 n ≥ 2 时至少需要覆盖 t = 1。",
+      "quantifiers": "对每个满足 0 < t < m 的目标 t，分别存在一个有限集合 D。给定项数上限 k 时，所有这些 t 都必须可表示。",
+      "scope_and_credit": "对应 Erdős 1995 年第 172 页第 13 项的定义。该页把 practical 这一术语归于 Srinivasan。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n ≥ 2 时，n! ≥ 2，t = 1 排除 k = 0。n = 1 的空覆盖不在 C 的尾部量词范围内。",
+      "clause": "least-uniform-length",
+      "conclusion": "非空自然数集合的下确界是最小元，所以 erdos18H 在这里给出所需的最小统一项数。",
+      "definitions": "erdos18Covers 刻画合格的 k，erdos18H 对这些自然数取 sInf。",
+      "dependencies": "erdos18Represents、erdos18Covers 以及自然数上的 sInf。",
+      "hypotheses": "对实用数，所有合格表示的项数都可以由正因子集的基数统一限制，因而合格的 k 存在。",
+      "nonvacuity": "原刊首句给出统一见证 n−1。也可对 t = nq + r 归纳，把 q 的各互异 (n−1)! 因子乘以 n，若 r > 0，再加入小于 n 且整除 n! 的 r。",
+      "quantifiers": "先固定一个对所有允许的 t 都适用的 k，每个 t 的 D 可以不同，再取最小的 k。",
+      "scope_and_credit": "Erdős 在原刊记录了阶乘的 n−1 项上界。早期页采用 S 的记号，也记载了 S(n!) < n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从 n = 2 起，对数为正。",
+      "clause": "natural-logarithm",
+      "conclusion": "指数 c₂ 作用于指标 n 的自然对数。",
+      "definitions": "Real.log 是实数自然对数。",
+      "dependencies": "Mathlib 的 Real.log、实数幂和自然数到实数的强制转换。",
+      "hypotheses": "n 先转为实数，2 ≤ N 和 N ≤ n 保证实数自变量大于 1。",
+      "nonvacuity": "每个达到阈值的 n 都有正对数，可以取正实数幂。",
+      "quantifiers": "对每个达到阈值的 n，在同一个右端表达式里使用自然对数。",
+      "scope_and_credit": "固定任一大于 1 的对数底只会改变常数乘子。题面与 Lean 一同选用自然对数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 可以增大。固定有限个小指标不影响原刊所提上界的最终成立性。",
+      "clause": "eventual-factorial-bound",
+      "conclusion": "左侧严格小于 c 乘以 log(n) 的 c₂ 次幂。中英文题面的量词和严格比较一致。",
+      "definitions": "以 n! 为 erdos18H 的输入，把自然数值转为实数。右侧使用指标 n 的自然对数和固定实指数 c₂。",
+      "dependencies": "erdos18H、Nat.factorial、Real.log、实数乘法与实数幂。",
+      "hypotheses": "c、c₂ 是正实数，N、n 是自然数，且 2 ≤ N ≤ n。",
+      "nonvacuity": "对任意允许的 N，n = N 与所有更大的自然数都满足 n 的前提，且每个 n! 都有定义良好的最小长度。",
+      "quantifiers": "存在固定的 c > 0、c₂ > 0 和 N ≥ 2，然后对所有 n ≥ N 要求严格不等式。",
+      "scope_and_credit": "C 对应 Erdős 的 “Perhaps” 一句。C 成立会推出 B，因为任意固定对数幂乘常数都最终小于 n 的任意给定正幂。Conjectures.io 公布的 JenW1N 验证结论量化的是 B 中的正指数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b398756c055ca8f4550de2024aed429a33e2592b1342f8defef94006c8ca266",
+  "repository": "lean4human/L4H-20261215-124011-9C3E-FactorialDivisorSumCountHasPolylogarithmicBound",
+  "reviewer_operation": "site-review-EQQFNj5puukx4h04JEHxY-uQCM6MjMzu4VvocCeetrE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1995 年原刊印刷页 172 第 13 问先定义 h 并记录阶乘已有上界，接着直接提出带乘子的固定对数幂上界，然后另问任意正幂上界。固定目标的证明会提供同一组 c、c₂ 和 N。它的否定等价于每组选定的正 c、c₂ 和每个 N ≥ 2 都有某个 n ≥ N 违反该严格界，完整回答 C。早期摘页给出 S(n!) < n 和实用数上无穷多 n 的双对数问题，C 的直接引文取自 1995 年原刊。B 的外部报告验证的是任意正指数下的最终严格界。",
+  "source_digest": "a9ed86e2d14996cdf127abdce7dd7c2d82ca9c378b517d1c5c71a300015a3a48",
+  "target_id": "proposition"
+}
